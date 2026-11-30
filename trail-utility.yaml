@@ -262,7 +262,7 @@ elements:
   # --- date ---
   date:
     type: text
-    text: "{(date.weekday == 1 ? \"SUN\" : (date.weekday == 2 ? \"MON\" : (date.weekday == 3 ? \"TUE\" : (date.weekday == 4 ? \"WED\" : (date.weekday == 5 ? \"THU\" : (date.weekday == 6 ? \"FRI\" : \"SAT\"))))))} {date.today:%d}"
+    text: "{upper(date.day_of_week)} {date.today:%d}"
     font: font.small
     at: { anchor: center, dx: -61%r, dy: 34.5%r }
     color: color.fg
