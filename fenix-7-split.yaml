@@ -18,7 +18,7 @@ resources:
     reading: { face: [BionicBold, BionicSemiBold], size: 24%r, fallback: auto }
     top: { face: [BionicBold, BionicSemiBold], size: 20%r, fallback: auto }
     clock_s: { face: [BionicBold, BionicSemiBold], size: 78%r, fallback: auto }
-    subdial: { face: [BionicBold, BionicSemiBold], size: 17%r, fallback: auto }
+    subdial: { face: [BionicBold, BionicSemiBold], size: 18%r, fallback: auto }
 
 config:
   slots:
@@ -164,7 +164,7 @@ elements:
       top_right_subdial_icon:
         type: icon
         slot: top_right
-        size: 14%r
+        size: 18%r
         at: { anchor: center, dy: -20% }
         color: color.accent
       top_right_subdial_value:
