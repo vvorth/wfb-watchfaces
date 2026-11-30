@@ -7,7 +7,7 @@ face:
   version: 1.5.3
 
 build:
-  targets: [fenix8solar47mm, fenix8solar51mm, fr955]
+  targets: [fenix8solar47mm, fenix8solar51mm, fr955, instinct3solar45mm, instincte40mm, instincte45mm]
 
 resources:
   palette:
@@ -17,6 +17,8 @@ resources:
     clock: { face: [BionicBold, BionicSemiBold], size: 102%r, fallback: auto }
     reading: { face: [BionicBold, BionicSemiBold], size: 24%r, fallback: auto }
     top: { face: [BionicBold, BionicSemiBold], size: 20%r, fallback: auto }
+    clock_s: { face: [BionicBold, BionicSemiBold], size: 78%r, fallback: auto }
+    subdial: { face: [BionicBold, BionicSemiBold], size: 17%r, fallback: auto }
 
 config:
   slots:
@@ -45,6 +47,7 @@ static:
     size: { width: 92%r, height: 62%r }
     corner_radius: 7%r
     color: color.accent
+    overrides: { "shape:semi-octagon": { at: { anchor: center, dx: -4%r, dy: 36%r }, size: { width: 70%r, height: 48%r } } }
 
 elements:
   date_top:
@@ -53,6 +56,9 @@ elements:
     font: font.top
     at: { anchor: center, dy: -82%r }
     color: color.fg
+    overrides:
+      # Clear of the Instinct's subdial lens, top right.
+      "shape:semi-octagon": { at: { anchor: center, dx: -22%r, dy: -80%r } }
 
   hour:
     type: text
@@ -60,6 +66,8 @@ elements:
     font: font.clock
     at: { anchor: center, dx: 0%r, dy: -38%r }
     color: color.fg
+    overrides:
+      "shape:semi-octagon": { visible: false }
     aod: { visible: true, color: color.bg, outline: { color: color.fg, width: 2 } }
     lint: { allow: [safe-area, text-overflow], reason: "the line box reaches the rim; the digits' ink fits on every target, checked at 23:59" }
 
@@ -69,7 +77,28 @@ elements:
     font: font.clock
     at: { anchor: center, dx: 0%r, dy: 42%r }
     color: color.bg
+    overrides: { "shape:semi-octagon": { visible: false } }
     aod: { visible: true, color: color.bg, outline: { color: color.fg, width: 2 } }
+    lint: { allow: [safe-area, text-overflow, contrast], reason: "drawn on the white minute box, not the background; the ink fits the box at 59" }
+
+  # The Instinct's own clock: a smaller face centred under the date, so the
+  # hours clear the subdial lens and the left slot keeps its room. The round
+  # watches draw hour and minute above instead.
+  hour_s:
+    type: text
+    text: "{time.clock:%h}"
+    font: font.clock_s
+    at: { anchor: center, dx: -4%r, dy: -28%r }
+    color: color.fg
+    overrides: { "shape:round": { visible: false } }
+    lint: { allow: [safe-area, text-overflow], reason: "the line box reaches the rim; the digits' ink fits on every Instinct, checked at 23:59" }
+  minute_s:
+    type: text
+    text: "{time.clock:%M}"
+    font: font.clock_s
+    at: { anchor: center, dx: -4%r, dy: 37%r }
+    color: color.bg
+    overrides: { "shape:round": { visible: false } }
     lint: { allow: [safe-area, text-overflow, contrast], reason: "drawn on the white minute box, not the background; the ink fits the box at 59" }
 
   top_left:
@@ -77,6 +106,8 @@ elements:
     at: { anchor: center, dx: -70%r, dy: -30%r }
     size: { width: 30%r, height: 36%r }
     on_hold: auto
+    overrides:
+      "shape:semi-octagon": { at: { anchor: center, dx: -70%r, dy: -30%r } }
     children:
       top_left_icon:
         type: icon
@@ -100,6 +131,9 @@ elements:
     at: { anchor: center, dx: 70%r, dy: -30%r }
     size: { width: 30%r, height: 36%r }
     on_hold: auto
+    overrides:
+      # The Instinct draws this slot in its subdial instead (top_right_subdial).
+      "shape:semi-octagon": { visible: false }
     children:
       top_right_icon:
         type: icon
@@ -117,6 +151,29 @@ elements:
         # absent: { text: "--" }
         unsupported: error
         lint: { allow: [off-screen, safe-area], reason: "sized for the widest seven-character pick; typical readings fit, as the picture shows" }
+
+  # The top-right slot inside the Instinct's round subdial window; a watch
+  # without one skips it, and draws top_right where it is.
+  top_right_subdial:
+    type: group
+    at: { anchor: subscreen }
+    size: { width: 100%, height: 100% }
+    unsupported: hide
+    on_hold: auto
+    children:
+      top_right_subdial_icon:
+        type: icon
+        slot: top_right
+        size: 14%r
+        at: { anchor: center, dy: -20% }
+        color: color.accent
+      top_right_subdial_value:
+        type: data
+        slot: top_right
+        font: font.subdial
+        at: { anchor: center, dy: 16% }
+        color: color.fg
+        short: true
 
   bottom_left:
     type: group
