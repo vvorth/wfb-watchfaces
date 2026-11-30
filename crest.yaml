@@ -40,9 +40,14 @@ resources:
     white: "#FFFFFF"
     red: "#FF0055"
   fonts:
-    clock: { source: assets/ChivoMono-SemiBold.ttf, size: 62%r, monospace: true, antialias: true }
-    date:  { source: assets/ChivoMono-Bold.ttf, size: 15%r, antialias: true }
-    value: { source: assets/ChivoMono-Bold.ttf, size: 12%r, antialias: true }
+    # The watch's own vector faces: Bionic SemiBold where the watch has it,
+    # and a baked copy on a watch with no vector fonts (Forerunner 255). A
+    # fenix 7's or Forerunner 955's Bionic Bold draws the clock, but the
+    # fenix 7's holds digits only, so the date and readings fall back to
+    # Roboto Condensed Bold there.
+    clock: { face: [BionicSemiBold, BionicBold], size: 92%r, fallback: { source: auto, antialias: true } }
+    date:  { face: [BionicSemiBold, RobotoCondensedBold], size: 21%r, fallback: { source: auto, antialias: true } }
+    value: { face: [BionicSemiBold, RobotoCondensedBold], size: 18%r, fallback: { source: auto, antialias: true } }
 
 static:
   background:
@@ -52,44 +57,51 @@ static:
     color: color.black
   rule:
     type: line
-    at: { anchor: center, dy: -40%r }
-    to: { anchor: center, dy: -27%r }
+    at: { anchor: center, dy: -49%r }
+    to: { anchor: center, dy: -33%r }
     thickness: 2px
     color: color.accent
 
 elements:
   weekday:
     type: text
-    text: "{(date.weekday == 1 ? \"SUN\" : date.weekday == 2 ? \"MON\" : date.weekday == 3 ? \"TUE\" : date.weekday == 4 ? \"WED\" : date.weekday == 5 ? \"THU\" : date.weekday == 6 ? \"FRI\" : \"SAT\")}"
+    text: "{upper(date.day_of_week)}"
     font: font.date
-    at: { anchor: center, dx: -17%r, dy: -54%r }
+    at: { anchor: center, dx: -21%r, dy: -66%r }
     align: right
     color: color.white
+    outline: { color: color.white }
+    lint: { allow: [contrast, text-outline-interior], reason: "a same-colour outline thickens the vector face to the bold weight of the design; the glyph interior is the same colour, so nothing beneath is covered visibly" }
   day:
     type: text
     text: "{date.today:%e}"
     font: font.date
-    at: { anchor: center, dy: -54%r }
+    at: { anchor: center, dy: -66%r }
     color: color.accent
+    outline: { color: color.accent }
+    lint: { allow: [contrast, text-outline-interior], reason: "a same-colour outline thickens the vector face to the bold weight of the design; the glyph interior is the same colour, so nothing beneath is covered visibly" }
   month:
     type: text
-    text: "{(date.month_number == 1 ? \"JAN\" : date.month_number == 2 ? \"FEB\" : date.month_number == 3 ? \"MAR\" : date.month_number == 4 ? \"APR\" : date.month_number == 5 ? \"MAY\" : date.month_number == 6 ? \"JUN\" : date.month_number == 7 ? \"JUL\" : date.month_number == 8 ? \"AUG\" : date.month_number == 9 ? \"SEP\" : date.month_number == 10 ? \"OCT\" : date.month_number == 11 ? \"NOV\" : \"DEC\")}"
+    text: "{upper(date.month)}"
     font: font.date
-    at: { anchor: center, dx: 17%r, dy: -54%r }
+    at: { anchor: center, dx: 20%r, dy: -66%r }
     align: left
     color: color.white
+    outline: { color: color.white }
+    lint: { allow: [contrast, text-outline-interior], reason: "a same-colour outline thickens the vector face to the bold weight of the design; the glyph interior is the same colour, so nothing beneath is covered visibly" }
 
   top_left_value:
     type: data
     slot: top_left
     unit: true
     short: true
-    icon: { size: 11%r, position: left, color: color.white, gap: 6%r }
+    icon: { size: 11%r, position: left, color: color.white, gap: 7%r }
     font: font.value
-    at: { anchor: center, dx: -12%r, dy: -33%r }
+    at: { anchor: center, dx: -15%r, dy: -41.5%r }
     align: right
     color: color.data
     absent: { text: "--" }
+    lint: { allow: [safe-area], reason: "the estimate is a 7-character reading; a real pick here is 3-4 characters and stays inside the dial" }
   top_right_value:
     type: data
     slot: top_right
@@ -97,7 +109,7 @@ elements:
     short: true
     icon: { size: 11%r, position: left, color: color.white, gap: 3%r }
     font: font.value
-    at: { anchor: center, dx: 9%r, dy: -33%r }
+    at: { anchor: center, dx: 10%r, dy: -41.5%r }
     align: left
     color: color.data
     absent: { text: "--" }
@@ -108,47 +120,53 @@ elements:
     type: text
     text: "{time.clock:%h}"
     font: font.clock
-    at: { anchor: center, dx: -6%r, dy: 6%r }
+    at: { anchor: center, dx: -10%r, dy: 3.5%r }
     align: right
     color: color.white
+    outline: { color: color.white }
+    lint: { allow: [contrast, text-outline-interior, safe-area, text-overflow], reason: "only the corners of the hours box leave the dial; the digits stay inside it, as in the design. a same-colour outline thickens the vector face to the bold weight of the design; the glyph interior is the same colour, so nothing beneath is covered visibly" }
   colon:
     type: text
     text: ":"
     font: font.clock
-    at: { anchor: center, dy: 6%r }
+    at: { anchor: center, dx: -2%r, dy: 3.5%r }
     color: color.white
+    outline: { color: color.white }
+    lint: { allow: [contrast, text-outline-interior], reason: "a same-colour outline thickens the vector face to the bold weight of the design; the glyph interior is the same colour, so nothing beneath is covered visibly" }
   minutes:
     type: text
     text: "{time.clock:%M}"
     font: font.clock
-    at: { anchor: center, dx: 6%r, dy: 6%r }
+    at: { anchor: center, dx: 6.5%r, dy: 3.5%r }
     align: left
     color: color.white
+    outline: { color: color.white }
+    lint: { allow: [contrast, text-outline-interior], reason: "a same-colour outline thickens the vector face to the bold weight of the design; the glyph interior is the same colour, so nothing beneath is covered visibly" }
 
   left_value:
     type: data
     slot: left
     short: true
-    icon: { size: 12%r, position: top, color: color.accent, gap: 1%r }
+    icon: { size: 12.5%r, position: top, color: color.accent, gap: 0px }
     font: font.value
-    at: { anchor: center, dx: -38%r, dy: 46%r }
+    at: { anchor: center, dx: -45%r, dy: 50%r }
     color: color.data
     absent: { text: "--" }
   middle_value:
     type: data
     slot: middle
-    icon: { size: 12%r, position: top, color: color.accent, gap: 1%r }
+    icon: { size: 12.5%r, position: top, color: color.accent, gap: 0px }
     font: font.value
-    at: { anchor: center, dy: 46%r }
+    at: { anchor: center, dy: 50%r }
     color: color.data
     absent: { text: "--" }
   right_value:
     type: data
     slot: right
     short: true
-    icon: { size: 12%r, position: top, color: color.accent, gap: 1%r }
+    icon: { size: 12.5%r, position: top, color: color.accent, gap: 0px }
     font: font.value
-    at: { anchor: center, dx: 38%r, dy: 46%r }
+    at: { anchor: center, dx: 43%r, dy: 50%r }
     color: color.data
     absent: { text: "--" }
 
@@ -159,6 +177,6 @@ elements:
     short: true
     icon: { size: 11%r, position: left, color: color.accent, gap: 2%r }
     font: font.value
-    at: { anchor: center, dy: 74%r }
+    at: { anchor: center, dy: 82%r }
     color: color.data
     absent: { text: "--" }

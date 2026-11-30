@@ -190,10 +190,7 @@ static:
 elements:
   weekday:
     type: text
-    text: >-
-      {(date.weekday == 1 ? "SUN" : date.weekday == 2 ? "MON" :
-      date.weekday == 3 ? "TUE" : date.weekday == 4 ? "WED" :
-      date.weekday == 5 ? "THU" : date.weekday == 6 ? "FRI" : "SAT")}
+    text: "{upper(date.day_of_week)}"
     font: FONT_XTINY
     at: { anchor: center, dx: 40%r, dy: 2%r }
     color: color.white
