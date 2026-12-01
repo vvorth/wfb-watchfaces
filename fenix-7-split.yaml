@@ -18,7 +18,7 @@ resources:
     reading: { face: [BionicBold, BionicSemiBold], size: 24%r, fallback: auto }
     top: { face: [BionicBold, BionicSemiBold], size: 20%r, fallback: auto }
     clock_s: { face: [BionicBold, BionicSemiBold], size: 78%r, fallback: auto }
-    subdial: { face: [BionicBold, BionicSemiBold], size: 18%r, fallback: auto }
+    subdial: { face: [BionicBold, BionicSemiBold], size: 22%r, fallback: auto }
 
 config:
   slots:
@@ -115,6 +115,14 @@ elements:
         size: 20%r
         at: { anchor: center, dx: 0%r, dy: -14%r }
         color: color.accent
+        overrides: { "shape:semi-octagon": { visible: false } }
+      top_left_icon_s:
+        type: icon
+        slot: top_left
+        size: 24%r
+        at: { anchor: center, dx: 0%r, dy: -15%r }
+        color: color.accent
+        overrides: { "shape:round": { visible: false } }
       top_left_value:
         type: data
         slot: top_left
@@ -164,7 +172,7 @@ elements:
       top_right_subdial_icon:
         type: icon
         slot: top_right
-        size: 18%r
+        size: 24%r
         at: { anchor: center, dy: -20% }
         color: color.accent
       top_right_subdial_value:
@@ -174,6 +182,7 @@ elements:
         at: { anchor: center, dy: 16% }
         color: color.fg
         short: true
+        lint: { allow: [safe-area], reason: "the estimate is the widest seven-character pick; the widest real readings (-12/-3, 24.5K, 123.5) fit the 40mm subdial window" }
 
   bottom_left:
     type: group
@@ -187,6 +196,14 @@ elements:
         size: 20%r
         at: { anchor: center, dx: 0%r, dy: 14%r }
         color: color.accent
+        overrides: { "shape:semi-octagon": { visible: false } }
+      bottom_left_icon_s:
+        type: icon
+        slot: bottom_left
+        size: 24%r
+        at: { anchor: center, dx: 0%r, dy: 15%r }
+        color: color.accent
+        overrides: { "shape:round": { visible: false } }
       bottom_left_value:
         type: data
         slot: bottom_left
@@ -201,6 +218,9 @@ elements:
   bottom_right:
     type: group
     at: { anchor: center, dx: 70%r, dy: 30%r }
+    overrides:
+      # Under the subdial's centre (63.6%r on the 45mm Instincts, 67.5%r on the 40mm).
+      "shape:semi-octagon": { at: { anchor: center, dx: 65%r, dy: 30%r } }
     size: { width: 30%r, height: 40%r }
     on_hold: auto
     children:
@@ -210,6 +230,14 @@ elements:
         size: 20%r
         at: { anchor: center, dx: 0%r, dy: 14%r }
         color: color.accent
+        overrides: { "shape:semi-octagon": { visible: false } }
+      bottom_right_icon_s:
+        type: icon
+        slot: bottom_right
+        size: 24%r
+        at: { anchor: center, dx: 0%r, dy: 15%r }
+        color: color.accent
+        overrides: { "shape:round": { visible: false } }
       bottom_right_value:
         type: data
         slot: bottom_right
@@ -240,4 +268,19 @@ elements:
         # absent: { text: "--" }
         unsupported: error
         lint: { allow: [off-screen, safe-area], reason: "sized for the widest seven-character pick; typical readings fit, as the picture shows" }
+        overrides: { "shape:semi-octagon": { visible: false } }
+      bottom_value_s:
+        type: data
+        slot: bottom
+        font: font.reading
+        at: { anchor: center, dx: 0%r, dy: 0%r }
+        icon: { size: 24%r, position: left, gap: 5%r, color: color.accent }
+        align: center
+        unit: false
+        color: color.fg
+        short: true
+        # absent: { text: "--" }
+        unsupported: error
+        lint: { allow: [off-screen, safe-area], reason: "sized for the widest seven-character pick; typical readings fit, as the picture shows" }
+        overrides: { "shape:round": { visible: false } }
 
